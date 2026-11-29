@@ -3,25 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Still noindex. The round is closed now rather than merely quiet, but
-     a page that drops out of Google the week it changes looks abandoned
-     to anyone who bookmarked it, and this one is meant to be readable
-     by whoever already has the link. -->
+<!-- Still noindex. This is reopened for one person with the link, not put
+     back on the open web. -->
 <meta name="robots" content="noindex, nofollow">
-<title>TBH Clipper - Closed Testing</title>
+<title>TBH Clipper Download</title>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TBH Clipper">
-<meta property="og:title" content="TBH Clipper - closed testing">
-<meta property="og:description" content="Testing is closed while the first full version is finished. If you want in, ask in the Discord.">
+<meta property="og:title" content="TBH Clipper - download">
+<meta property="og:description" content="Point it at a long recording and it cuts the clips, bleeps the language, and writes the titles. Runs on your own computer.">
 <meta property="og:url" content="https://batman400011.github.io/tbh-clipper/">
 <meta property="og:image" content="https://batman400011.github.io/tbh-clipper/what-it-does.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="TBH Clipper">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TBH Clipper - closed testing">
-<meta name="twitter:description" content="Testing is closed while the first full version is finished. If you want in, ask in the Discord.">
+<meta name="twitter:title" content="TBH Clipper - download">
+<meta name="twitter:description" content="Point it at a long recording and it cuts the clips, bleeps the language, and writes the titles. Runs on your own computer.">
 <meta name="twitter:image" content="https://batman400011.github.io/tbh-clipper/what-it-does.jpg">
 <meta name="theme-color" content="#0B0F0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,9 +28,9 @@
 </head>
 <body>
 <style>
-  /* Same tokens as the page this replaces, and as the app itself.
-     Single-theme on purpose: it is a dark console. Every colour is
-     painted explicitly so the page holds on any host background. */
+  /* Same tokens as the pages this replaces, and as the app itself.
+     Single-theme on purpose: it is a dark console. Every colour is painted
+     explicitly so the page holds on any host background. */
   :root {
     --ground: #0B0F0D;
     --panel: #16211A;
@@ -76,9 +74,43 @@
     margin: 0 0 20px;
     text-wrap: balance;
   }
+  h2.sec {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    margin: 52px 0 14px;
+    text-wrap: balance;
+  }
   p { margin: 0 0 18px; }
   .lede { font-size: 19px; color: var(--text); }
   .dim { color: var(--text-dim); }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+  .facts li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 13px;
+    color: var(--text-dim);
+  }
+  .facts b { color: var(--phosphor); font-weight: 500; }
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #000;
+  }
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -110,8 +142,74 @@
   }
   .btn:hover { background: #6BFFA4; }
   .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn.quiet {
+    background: transparent;
+    color: var(--phosphor);
+    border-color: var(--border);
+  }
+  .btn.quiet:hover { background: var(--panel); }
+  .tablewrap { overflow-x: auto; margin: 0 0 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.92em;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps > li {
+    counter-increment: s;
+    position: relative;
+    padding: 0 0 4px 46px;
+    margin: 0 0 26px;
+  }
+  ol.steps > li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--phosphor-dim);
+    color: var(--phosphor);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 14px;
+  }
+  ol.steps h3 {
+    font-size: 18px;
+    margin: 2px 0 8px;
+    font-weight: 600;
+  }
+  ul.gotchas { margin: 0; padding: 0; list-style: none; }
+  ul.gotchas li {
+    border-top: 1px solid var(--border);
+    padding: 15px 0;
+    margin: 0;
+  }
+  ul.gotchas li:last-child { border-bottom: 1px solid var(--border); }
+  ul.gotchas b { color: var(--text); }
   .foot {
-    margin-top: 48px;
+    margin-top: 52px;
     padding-top: 18px;
     border-top: 1px solid var(--border);
     color: var(--text-dim);
@@ -123,40 +221,188 @@
 <div class="rule"></div>
 <div class="wrap">
   <p class="eyebrow">// tbh clipper</p>
-  <h1>TESTING IS CLOSED FOR NOW</h1>
+  <h1>POINT IT AT A LONG RECORDING</h1>
 
-  <p class="lede">The open round is over. There are no downloads on this
-    page while the first full version is finished.</p>
+  <p class="lede">It works out who is talking and where the subject changes,
+    cuts the clips, bleeps flagged words in the audio, and writes the titles,
+    descriptions and thumbnails. All of it on your own computer &mdash;
+    nothing is uploaded, and there is no account to make.</p>
 
-  <p class="dim">Thanks to everyone who ran a recording through it and said
-    what happened. The useful reports were specific &mdash; what you
-    clicked, what you saw, what you expected instead &mdash; and most of
-    what got fixed got fixed because somebody bothered to write one.</p>
+  <ul class="facts">
+    <li>Version <b>1.5.53</b></li>
+    <li><b>Windows 10 / 11</b></li>
+    <li>Sets itself up in <b>30&ndash;60 min</b></li>
+  </ul>
 
-  <div class="card">
-    <h2>If you are already using it</h2>
-    <p>Nothing changes. Keep it, keep using it, and the <strong>Update</strong>
-      button inside the app still works exactly as before.</p>
+  <video controls preload="metadata" poster="what-it-does.jpg">
+    <source src="what-it-does.mp4" type="video/mp4">
+    Your browser will not play this. <a href="what-it-does.mp4">Download the video.</a>
+  </video>
+  <p class="dim" style="margin-top:12px">1 minute 54 seconds. Everything in it
+    is real output &mdash; the clips, the thumbnails, the titles, the speaker
+    counts. Nothing is a mock-up.</p>
+
+  <h2 class="sec">Check your processor cores first</h2>
+
+  <p>One thing decides whether this feels fast or broken, and it is worth
+    knowing before you download rather than after. The work is heavy
+    arithmetic and it uses every core you have. The same two-hour recording,
+    measured on two machines:</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Your computer</th><th>A 2-hour recording</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>8 or more cores</td><td class="num">about 5 hours</td></tr>
+        <tr><td>4 cores (thin laptop)</td><td class="num">about 34 hours</td></tr>
+      </tbody>
+    </table>
   </div>
 
+  <p>Three times the cores gave seven times the speed. Nothing is wrong with
+    the slower machine &mdash; it is doing the same work correctly, with less
+    to do it with. To check yours: press <code>Ctrl + Shift + Esc</code>,
+    click <strong>Performance</strong>, then <strong>CPU</strong>, and look
+    for &ldquo;Cores&rdquo;.</p>
+
+  <h2 class="sec">Download</h2>
+
+  <p>One zip file. Unzip it somewhere permanent &mdash; <strong>not inside
+    Downloads</strong>, because it builds itself a home in whichever folder
+    you leave it in.</p>
+
+  <p>
+    <a class="btn" href="https://github.com/Batman400011/tbh-clipper/releases/latest/download/TBH_Clipper.zip">Download for Windows</a>
+  </p>
+
   <div class="card gold">
-    <h2>If you want in</h2>
-    <p>Ask in the Discord and say what you would use it for. It is handed
-      out one at a time now rather than from a page, so that every copy
-      out there belongs to somebody who is actually going to run a
-      recording through it.</p>
+    <h2>Mac &mdash; read before you download</h2>
+    <p>Apple Silicon only (M1, M2, M3, M4), on macOS 14 or newer. The AI
+      library this runs on no longer ships builds for Intel Macs, so an Intel
+      Mac cannot install it at all &mdash; not slowly, not at all. Check:
+      Apple menu &rarr; About This Mac &rarr; &ldquo;Chip&rdquo;.</p>
+    <p>Unzip, then double-click <code>Start TBH Clipper.command</code>. If
+      macOS says it cannot be opened because it is from an unidentified
+      developer: right-click it, choose Open, then Open again. One-time
+      thing.</p>
+    <p><strong>The Mac build has never been run on a real Mac</strong> &mdash;
+      there is not one here to try it on. The parts that make clips are the
+      same code the Windows build runs; what is unproven is the installer. If
+      it stops, a photo of the Terminal window is exactly what is needed to
+      fix it.</p>
     <p style="margin-top:16px">
-      <a class="btn" href="https://discord.gg/EFZqhCXqv" target="_blank" rel="noopener">Ask in the Discord &rarr;</a>
+      <a class="btn quiet" href="https://github.com/Batman400011/tbh-clipper/releases/latest/download/TBH_Clipper_Mac.zip">Download for Mac</a>
     </p>
   </div>
 
-  <p class="dim">What it does, in one line: point it at a long recording and
-    it finds the moments worth keeping, cuts the clips, bleeps the
-    language, and writes the titles and thumbnails. It runs on your own
-    computer. Nothing is uploaded anywhere and there is no account.</p>
+  <h2 class="sec">Getting set up</h2>
+
+  <p class="dim">Three steps. The second one is long, but you can walk away
+    from it.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Unzip it somewhere permanent</h3>
+      <p>Anywhere except Downloads. The folder it sits in becomes its home.</p>
+    </li>
+    <li>
+      <h3>Run <code>Start TBH Clipper.bat</code></h3>
+      <p>The first run installs everything it needs &mdash; roughly 30 to 60
+        minutes and several gigabytes. Leave it going and do something else.
+        Every launch after this one takes seconds.</p>
+      <p>Windows will say <strong>&ldquo;Windows protected your PC&rdquo;</strong>.
+        That appears for anything not bought from a big publisher. Click
+        <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </li>
+    <li>
+      <h3>Point it at a recording</h3>
+      <p>Put a video in your Downloads folder and it appears in the app. Pick
+        it, pick a style, and start. It will ask whether the recording is a
+        <strong>panel or an interview</strong> &mdash; telling it how many
+        people talk lets it tune itself, and it does a noticeably better job
+        when it knows.</p>
+      <p><strong>Start it before bed.</strong> This is an overnight job on any
+        machine.</p>
+    </li>
+  </ol>
+
+  <h2 class="sec">Things that catch people out</h2>
+
+  <p class="dim">Every one of these has already happened to somebody. None of
+    them are your fault.</p>
+
+  <ul class="gotchas">
+    <li><b>Windows S Mode blocks it silently.</b> If double-clicking the file
+      does absolutely nothing &mdash; no error, no window &mdash; that is why.
+      Settings &rarr; System &rarr; Activation &rarr; switch out of S Mode.
+      Free, and one-way.</li>
+    <li><b>Do not let the computer sleep.</b> A run does not count as activity,
+      so a machine set to sleep after 30 minutes will stop overnight and throw
+      away the hours it had done. <code>Check Run Speed.bat</code> offers to
+      fix this for you.</li>
+    <li><b>Plug the charger in.</b> On battery, Windows caps the processor hard
+      whatever the settings say &mdash; worth more than every other tweak
+      combined.</li>
+    <li><b>An Ollama window may open</b> offering a list of models and a
+      sign-in. Close it and ignore it. You do not need an account; the app
+      downloads what it needs by itself.</li>
+    <li><b>&ldquo;Nothing found yet&rdquo; is not a failure.</b> Findings only
+      appear when a 20-minute chunk finishes, which can take an hour. The
+      screen tells you what it is waiting for.</li>
+    <li><b>Close streaming software before a run.</b> On a machine with 8&nbsp;GB
+      of memory this is worth real time, and there is no setting for it.</li>
+  </ul>
+
+  <h2 class="sec">If something goes wrong</h2>
+
+  <p><strong>Do not delete and re-download &mdash; run a checker instead.</strong>
+    Three files sit in the app folder. Double-click them; there is nothing to
+    type.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>File</th><th>Use it when</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Check My System.bat</code></td>
+          <td>Anything at all. Start here &mdash; it reports what is missing
+            and fixes the most common cause on its own.</td>
+        </tr>
+        <tr>
+          <td><code>Fix Missing Model.bat</code></td>
+          <td>The error mentions a missing text model.</td>
+        </tr>
+        <tr>
+          <td><code>Check Run Speed.bat</code></td>
+          <td>It runs but seems far too slow, or you want to tune the
+            machine.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Each one saves a small text file to your Desktop. <strong>That file is the
+    single most useful thing you can send back.</strong> Re-downloading the app
+    rebuilds the parts that already work and cannot fix the two things that
+    actually fail. Runs also resume where they stopped, so nothing is lost by
+    fixing a problem and starting again.</p>
+
+  <div class="card">
+    <h2>Keeping it up to date</h2>
+    <p>There is an <strong>Update</strong> button at the bottom of the app.
+      Press it, then close and reopen &mdash; that is the whole thing. It keeps
+      your settings, your channel styles and your bleep word list. The first
+      start after an update takes a few extra minutes while it refreshes
+      itself; that is normal and happens once.</p>
+  </div>
 
   <div class="foot">
-    Built by Batman400011. Runs locally on Windows and Mac.
+    TBH Clipper 1.5.53 &middot; built by Batman400011 &middot; everything runs
+    on your own computer. Nothing is uploaded and there is no account.
   </div>
 </div>
 </body>
